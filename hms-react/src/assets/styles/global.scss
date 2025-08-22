@@ -1,0 +1,25 @@
+// global.scss
+@import "./variables";
+@import "./mixins";
+@import "./reset";
+
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  grid-template-rows: 64px 1fr;
+  grid-template-areas:
+    "sidebar topbar"
+    "sidebar main";
+  min-height: 100vh;
+}
+
+.sidebar { grid-area: sidebar; background: #fff; box-shadow: $shadow; padding: 16px; position: sticky; top: 0; height: 100vh;}
+.topbar { grid-area: topbar; background: #fff; box-shadow: $shadow; display: flex; align-items: center; padding: 0 16px;}
+.main   { grid-area: main; padding: 24px; }
+
+.card { @include card; padding: 16px; }
+.btn { border-radius: 10px; padding: 10px 14px; border: 1px solid rgba(0,0,0,.08); background: $primary; color: #fff; cursor: pointer; }
+.table { width: 100%; border-collapse: collapse; }
+.table th, .table td { padding: 10px; border-bottom: 1px solid #eee; text-align: left; }
+.input { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid #e5e7eb; }
